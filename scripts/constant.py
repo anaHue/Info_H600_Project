@@ -8,6 +8,7 @@ DATA_DIR = p.Path(
 )
 PARSED_DATA_DIR = p.Path("../../data/parsed")
 PREPROCESSED_DATA_DIR = p.Path("../../data/preprocessed")
+ENRICHED_DATA_DIR = p.Path("../../data/enriched")
 
 # JSON SCHEMA
 TR_SCHEMA = {

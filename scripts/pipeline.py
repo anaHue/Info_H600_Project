@@ -6,6 +6,7 @@ import dask.dataframe as dd
 import pandas as pd
 import polars as pl
 from scripts.constant import TR_SCHEMA, PL_SCHEMA
+from scripts.features_extraction import *
 
 
 def _flatten_json(
@@ -67,15 +68,21 @@ def _clean_string(s: pd.Series, full: bool = False) -> pd.Series:
         return s
 
 
-def preprocessing(stem: str) -> None:
-    ddf_pl = dd.read_parquet(PARSED_DATA_DIR / "playlist" / f"{stem}.parquet")
-    ddf_tr = dd.read_parquet(PARSED_DATA_DIR / "tracks" / f"{stem}.parquet")
+def preprocessing(stem: str, extract_features: bool = False) -> None:
+    ddf_pl = pl.read_parquet(PARSED_DATA_DIR / "playlist" / f"{stem}.parquet")
+    ddf_tr = pl.read_parquet(PARSED_DATA_DIR / "tracks" / f"{stem}.parquet")
 
     # Preprocessing transformation
-    ddf_pl["name"] = _clean_string(ddf_pl["name"])
-    ddf_pl["stripped_name"] = _clean_string(ddf_pl["name"], full=True)
-    ddf_tr["track_name"] = _clean_string(ddf_tr["track_name"])
-    ddf_tr["stripped_track_name"] = _clean_string(ddf_tr["track_name"], full=True)
+    # ddf_pl["name"] = _clean_string(ddf_pl["name"])
+    # ddf_pl["stripped_name"] = _clean_string(ddf_pl["name"], full=True)
+    # ddf_tr["track_name"] = _clean_string(ddf_tr["track_name"])
+    # ddf_tr["stripped_track_name"] = _clean_string(ddf_tr["track_name"], full=True)
+
+    # Extract additional feature
+    if extract_features:
+        ddf_tr = add_audio_features_reccobeats(ddf_tr)
+    else:
+        pass
 
     ddf_pl.to_parquet(PREPROCESSED_DATA_DIR / "playlist" / f"{stem}.parquet")
     ddf_tr.to_parquet(PREPROCESSED_DATA_DIR / "tracks" / f"{stem}.parquet")
