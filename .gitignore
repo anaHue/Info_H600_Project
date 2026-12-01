@@ -1,0 +1,5 @@
+.venv/
+data/parsed
+data/preprocessed
+data/enriched
+__pycache__
