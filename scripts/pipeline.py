@@ -35,24 +35,6 @@ def parsing(path: str) -> None:
         df.write_parquet(PARSED_DATA_DIR / name / f"{stem}.parquet")
 
 
-# # V1
-# def parsing(path: str) -> None:  # reworked for dask iterator from_sequence
-#     """From a path, open and load a nested json, flatten its contents and store its contents into 2 parquets"""
-#     stem = p.Path(path).stem
-#     data = _load_json(path)
-#     playlist_l = []
-#     tracks_l = []
-#     for ss in data:
-#         pl_data, tr_data = _flatten_json(ss)
-#         playlist_l.extend(pl_data)
-#         tracks_l.extend(tr_data)
-#     pd.DataFrame(playlist_l).to_parquet(
-#         PARSED_DATA_DIR / "playlist" / f"{stem}.parquet"
-#     )
-#     pd.DataFrame(tracks_l).to_parquet(PARSED_DATA_DIR / "tracks" / f"{stem}.parquet")
-#     return None
-
-
 def _clean_string(s: pd.Series, full: bool = False) -> pd.Series:
     """clean a serie to be lowercase and without trailing characters. if full=True, enforce str to be only [a-z0-9] (some unicode not handled)"""
     s = s.str.lower().str.strip()
@@ -72,13 +54,7 @@ def preprocessing(stem: str, extract_features: bool = False) -> None:
     ddf_pl = pl.read_parquet(PARSED_DATA_DIR / "playlist" / f"{stem}.parquet")
     ddf_tr = pl.read_parquet(PARSED_DATA_DIR / "tracks" / f"{stem}.parquet")
 
-    # Preprocessing transformation
-    # ddf_pl["name"] = _clean_string(ddf_pl["name"])
-    # ddf_pl["stripped_name"] = _clean_string(ddf_pl["name"], full=True)
-    # ddf_tr["track_name"] = _clean_string(ddf_tr["track_name"])
-    # ddf_tr["stripped_track_name"] = _clean_string(ddf_tr["track_name"], full=True)
-
-    # Extract additional feature
+    # Extract additional features from the tracks dataset
     if extract_features:
         ddf_tr = add_audio_features_reccobeats(ddf_tr)
     else:
