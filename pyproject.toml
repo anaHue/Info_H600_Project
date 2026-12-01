@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Info_H600_P"
+version = "0.1.0"
+dependencies = [
+    "polars",
+]
+
+[tool.setuptools.packages.find]
+include = ["scripts*"]

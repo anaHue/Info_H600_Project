@@ -3,3 +3,4 @@ data/parsed
 data/preprocessed
 data/enriched
 __pycache__
+*.egg-info
