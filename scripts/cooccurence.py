@@ -12,6 +12,7 @@ def compute_cooccurence(
     meta: list[str] | None = None,
     min_count: int = 2,
 ) -> pl.DataFrame:
+    """Compute the co-occurrence of items in two dataframes."""
     a_df, b_df = dataframes
     df = (
         b_df.join(a_df.select(level_key).unique(), on=level_key, how="semi")
@@ -47,6 +48,7 @@ def _retrieve_metadata(
     target_key: str,
     meta: list[str],
 ) -> pl.DataFrame:
+    """Retrieve metadata for the top pairs."""
     _, b_df = dataframes
     meta_df = b_df.select([target_key] + meta).unique(subset=target_key, keep="first")
     for side in ("a", "b"):
@@ -67,6 +69,7 @@ def _get_top_pairs(
     n_jobs: int = 4,
     lower_bound: float = 0.2,
 ) -> pl.DataFrame:
+    """Compute the top pairs of items based on co-occurrence."""
     c = np.array(U.sum(axis=0)).ravel()
     Vn = (U @ sp.sparse.diags(1 / np.sqrt(c))).tocsr().astype(np.float32)
     V = Vn.T.tocsr()
