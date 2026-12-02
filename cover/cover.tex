@@ -1,0 +1,62 @@
+\documentclass[11pt,a4paper]{report}
+% see also http://www.latextemplates.com/cat/title-pages
+%          https://en.wikibooks.org/wiki/LaTeX/Title_Creation
+
+\usepackage{graphicx}
+\usepackage{times}
+\newcommand{\thisyear}{\the\year}
+\newcounter{oldyear}
+\newcommand{\lastyear}{\theoldyear}
+
+
+\begin{document}
+
+\setcounter{oldyear}{\year}
+\addtocounter{oldyear}{-1}
+\textwidth 145mm
+
+\begin{titlepage}
+\begin{center}
+\begin{minipage}{\textwidth}
+\begin{Large}
+Facult\'e des Sciences
+\hfill
+D\'epartement de Math\'ematique
+\end{Large}
+\end{minipage}
+\\[1cm]
+\includegraphics[scale=0.15]{../assets/sceau-a-quadri.jpg}\\[1cm]
+
+\begin{minipage}{\textwidth}
+\begin{center}
+\textsc{\Large INFO-H600 Computing Foundations of Data Sciences}
+\end{center}
+\end{minipage}\\[0.5cm]
+
+% Title
+\rule{\textwidth}{1mm}
+\textbf{\huge Project: Million Playlist Dataset\\ }
+\rule{\textwidth}{1mm} 
+\vspace*{10mm}
+
+\large \textbf Maxime Vanden Haezevelde\\[0.1cm]
+\large \textbf Anatole Huet\\[0.1cm]
+\large \textbf Salomé Buchin\\[0.1cm]
+\large \textbf Rémy Schiefer\\[0.1cm]
+\large \textbf Mika Adourian\\[0.1cm]
+\large \textbf Alexian De Plaen\\[0.1cm]
+
+
+
+
+\vfill
+
+% Bottom of the page
+\Large Academic Year \thisyear--\number\numexpr\thisyear+1\relax
+
+\end{center}
+\end{titlepage}
+
+
+
+\end{document}

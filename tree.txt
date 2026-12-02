@@ -1,0 +1,30 @@
+﻿├── assets
+├── cover
+├── data
+│   ├── enriched
+│   ├── final
+│   ├── parsed
+│   └── preprocessed
+├── h600_project.egg-info
+├── notebooks
+│   ├── annex
+│   │   └── annex_dask.ipynb
+│   ├── exploration
+│   │   └── maxime.ipynb
+│   └── report
+│       ├── t0_introduction.ipynb
+│       ├── t1_processing.ipynb
+│       ├── t2_stats.ipynb
+│       ├── t3_tracks_sim.ipynb
+│       ├── t4_playlist_sim.ipynb
+│       └── t5_continuation.ipynb
+├── scripts
+├── .gitattributes
+├── .gitignore
+├── Info_H600_P report.pdf
+├── info-h600-project.pdf
+├── make_report.py
+├── pyproject.toml
+├── README.md
+├── requirements.txt
+└── tree.txt
