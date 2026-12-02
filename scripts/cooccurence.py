@@ -1,6 +1,7 @@
 import polars as pl
 import scipy as sp
 import numpy as np
+from sparse_dot_topn import awesome_cossim_topn
 
 
 def compute_cooccurence(
@@ -9,17 +10,19 @@ def compute_cooccurence(
     level_key: str,
     top_k: int = 5,
     meta: list[str] | None = None,
+    min_count: int = 2,
 ) -> pl.DataFrame:
     a_df, b_df = dataframes
     df = (
-        a_df.join(b_df, on=level_key, how="right")
+        b_df.join(a_df.select(level_key).unique(), on=level_key, how="semi")
         .select([level_key, target_key])
         .drop_nulls()
         .unique()
-        .with_columns(
-            (pl.col(level_key).rank("dense") - 1).alias("a_idx"),
-            (pl.col(target_key).rank("dense") - 1).alias("b_idx"),
-        )
+    )
+    df = df.filter(pl.len().over(target_key) >= min_count)
+    df = df.with_columns(
+        (pl.col(level_key).rank("dense") - 1).cast(pl.Int32).alias("a_idx"),
+        (pl.col(target_key).rank("dense") - 1).cast(pl.Int32).alias("b_idx"),
     )
 
     a_v = df["a_idx"].to_numpy()
@@ -27,8 +30,12 @@ def compute_cooccurence(
     a_n = int(a_v.max() + 1)
     b_n = int(b_v.max() + 1)
 
-    M = _get_cooccurence_matrix(df, a_v, b_v, a_n, b_n)
-    top_pairs = _get_top_pairs(df, M, top_k, target_key)
+    U = sp.sparse.csr_matrix(
+        (np.ones(len(df), dtype=np.float32), (a_v, b_v)), shape=(a_n, b_n)
+    )
+    uris = df.select("b_idx", target_key).unique().sort("b_idx")[target_key].to_numpy()
+
+    top_pairs = _get_top_pairs(U, uris, top_k)
     if meta is not None:
         top_pairs = _retrieve_metadata(top_pairs, dataframes, target_key, meta)
     return top_pairs
@@ -53,26 +60,19 @@ def _retrieve_metadata(
     return top_pairs.sort("cosine", descending=True)
 
 
-def _get_cooccurence_matrix(
-    df: pl.DataFrame, a_v: np.ndarray, b_v: np.ndarray, a_n: int, b_n: int
-) -> sp.sparse.csr_matrix:
-    U = sp.sparse.csr_matrix(
-        (np.ones(len(df), dtype=np.float32), (a_v, b_v)), shape=(a_n, b_n)
-    )
-    V = (U.T @ U).tocsr()
-    c = V.diagonal().copy()
-    V.setdiag(0)
-    V.eliminate_zeros()
-    # Choix arbitraire de standardisation, a verifier
-    D = sp.sparse.diags(1.0 / np.sqrt(c))
-    M = (D @ V @ D).tocsr()
-    return M
-
-
 def _get_top_pairs(
-    df: pl.DataFrame, M: sp.sparse.csr_matrix, top_k: int, target_key: str
+    U: sp.sparse.csr_matrix,
+    uris: np.ndarray,
+    top_k: int,
+    n_jobs: int = 4,
+    lower_bound: float = 0.2,
 ) -> pl.DataFrame:
-    uris = df.select("b_idx", target_key).unique().sort("b_idx")[target_key].to_numpy()
+    c = np.array(U.sum(axis=0)).ravel()
+    Vn = (U @ sp.sparse.diags(1 / np.sqrt(c))).tocsr().astype(np.float32)
+    V = Vn.T.tocsr()
+    M = awesome_cossim_topn(
+        V, Vn, ntop=top_k + 1, lower_bound=lower_bound, use_threads=True, n_jobs=n_jobs
+    )
     C = sp.sparse.triu(M, k=1).tocoo()
     top = np.argpartition(C.data, -top_k)[-top_k:]
     top = top[np.argsort(C.data[top])[::-1]]
