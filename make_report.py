@@ -1,6 +1,6 @@
 import nbformat
 from pathlib import Path
-from nbformat.v4 import new_notebook, new_markdown_cell
+from nbformat.v4 import new_notebook
 import subprocess
 import sys
 from pypdf import PdfWriter
@@ -9,7 +9,7 @@ NB_DIR = Path("notebooks/report")
 MERGED_NB = Path("body.ipynb")
 BODY_PDF = Path("body.pdf")
 COVER_PDF = Path("cover.pdf")
-FINAL_PDF = Path("INFO_H600_P_REPORT.pdf")
+FINAL_PDF = Path("Info_H600_Project_Report.pdf")
 
 notebooks = sorted(NB_DIR.glob("*.ipynb"))
 merged_nb = new_notebook()
@@ -28,6 +28,10 @@ subprocess.run(
         "nbconvert",
         "--to",
         "pdf",
+        "--TagRemovePreprocessor.remove_cell_tags",
+        "{'hide_code'}",
+        "--TagRemovePreprocessor.remove_input_tags",
+        "{'remove_input'}",
         str(MERGED_NB),
         "--output",
         BODY_PDF.stem,
