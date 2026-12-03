@@ -1,0 +1,109 @@
+<component name="InspectionProjectProfileManager">
+  <profile version="1.0">
+    <option name="myName" value="Project Default" />
+    <inspection_tool class="PyPackageRequirementsInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredPackages">
+        <list>
+          <option value="asttokens" />
+          <option value="bokeh" />
+          <option value="certifi" />
+          <option value="charset-normalizer" />
+          <option value="click" />
+          <option value="cloudpickle" />
+          <option value="colorama" />
+          <option value="comm" />
+          <option value="dask" />
+          <option value="debugpy" />
+          <option value="distributed" />
+          <option value="executing" />
+          <option value="fsspec" />
+          <option value="idna" />
+          <option value="ipykernel" />
+          <option value="ipython" />
+          <option value="ipython-pygments-lexers" />
+          <option value="jedi" />
+          <option value="jinja2" />
+          <option value="jupyter-client" />
+          <option value="jupyter-core" />
+          <option value="kagglehub" />
+          <option value="kagglesdk" />
+          <option value="locket" />
+          <option value="lz4" />
+          <option value="markupsafe" />
+          <option value="matplotlib-inline" />
+          <option value="msgpack" />
+          <option value="narwhals" />
+          <option value="nest-asyncio2" />
+          <option value="numpy" />
+          <option value="packaging" />
+          <option value="pandas" />
+          <option value="parso" />
+          <option value="partd" />
+          <option value="pathlib" />
+          <option value="pillow" />
+          <option value="platformdirs" />
+          <option value="polars" />
+          <option value="polars-runtime-32" />
+          <option value="prompt-toolkit" />
+          <option value="protobuf" />
+          <option value="psutil" />
+          <option value="pure-eval" />
+          <option value="pyarrow" />
+          <option value="pygments" />
+          <option value="python-dateutil" />
+          <option value="pyyaml" />
+          <option value="pyzmq" />
+          <option value="requests" />
+          <option value="sortedcontainers" />
+          <option value="stack-data" />
+          <option value="tblib" />
+          <option value="toolz" />
+          <option value="tornado" />
+          <option value="tqdm" />
+          <option value="traitlets" />
+          <option value="typing-extensions" />
+          <option value="tzdata" />
+          <option value="urllib3" />
+          <option value="wcwidth" />
+          <option value="xyzservices" />
+          <option value="zict" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyStringConversionWithoutDunderMethodInspection" enabled="true" level="WEAK WARNING" enabled_by_default="true">
+      <option name="ignoredTypes">
+        <list>
+          <option value="types.NoneType" />
+          <option value="_io.TextIOWrapper" />
+          <option value="str" />
+          <option value="int" />
+          <option value="float" />
+          <option value="complex" />
+          <option value="set" />
+          <option value="frozenset" />
+          <option value="bytes" />
+          <option value="bytearray" />
+          <option value="memoryview" />
+          <option value="slice" />
+          <option value="list" />
+          <option value="dict" />
+          <option value="bool" />
+          <option value="range" />
+          <option value="tuple" />
+          <option value="pathlib.PurePath" />
+          <option value="uuid.UUID" />
+          <option value="decimal.Decimal" />
+          <option value="fractions.Fraction" />
+          <option value="typing.Sized" />
+        </list>
+      </option>
+    </inspection_tool>
+    <inspection_tool class="PyUnresolvedReferencesInspection" enabled="true" level="WARNING" enabled_by_default="true">
+      <option name="ignoredIdentifiers">
+        <list>
+          <option value="_random.random.*" />
+        </list>
+      </option>
+    </inspection_tool>
+  </profile>
+</component>
