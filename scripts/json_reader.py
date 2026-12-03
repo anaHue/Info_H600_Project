@@ -1,4 +1,8 @@
-# Approche d'Anatole via Polars
+import glob
+import polars as pl
+import os
+
+
 def find_json_files(data_dir: str) -> list[str]:
     """Finds all Spotify slice JSON files or any JSON files in the directory."""
     json_files = glob.glob(os.path.join(data_dir, "mpd.slice.*.json"))
@@ -6,21 +10,23 @@ def find_json_files(data_dir: str) -> list[str]:
         json_files = glob.glob(os.path.join(data_dir, "*.json"))
     return sorted(json_files)
 
+
 def load_slice(file_path: str) -> pl.DataFrame:
     """Reads a single JSON slice and extracts/unnests playlists."""
     print(f"Reading {os.path.basename(file_path)}...")
     df_temp = pl.read_json(file_path)
     return df_temp.select(pl.col("playlists")).explode("playlists").unnest("playlists")
 
+
 def extract_tracks_flat(df_playlists: pl.DataFrame) -> pl.DataFrame:
     """Flattens tracks list of structs and links them to playlist_id."""
     return (
-        df_playlists
-        .select(["pid", "tracks"])
+        df_playlists.select(["pid", "tracks"])
         .explode("tracks")
         .unnest("tracks")
         .rename({"pid": "playlist_id"})
     )
+
 
 def load_spotify_dataset(data_dir: str) -> tuple[pl.DataFrame, pl.DataFrame]:
     """
