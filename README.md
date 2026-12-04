@@ -47,5 +47,6 @@ Dans les notebooks deux tags de cellules pourraient vous interesser ("..." à dr
 - **Mika Adourian** - ?
 - **Alexian De Plaen** - ?
 
-## A faire
-- [ ] 
+## Note
+- Le script make_report plante à l'heure actuelle pcq certaines cellules en t1 sont en "raw" au lieu de python (pour pas les executer). Du coups ça crash au niveau de la conversion en Latex. Une fois que j'aurais fini la partie t1 définitivement ça sera reglé :)
+  
