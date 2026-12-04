@@ -2,6 +2,7 @@ import glob
 import polars as pl
 import os
 from scripts.constant import SPOTIFY_REGEX
+import pathlib as p
 
 
 def find_json_files(data_dir: str) -> list[str]:
@@ -29,7 +30,9 @@ def extract_tracks_flat(df_playlists: pl.DataFrame) -> pl.DataFrame:
     )
 
 
-def load_spotify_dataset(data_dir: str) -> tuple[pl.DataFrame, pl.DataFrame]:
+def load_spotify_dataset(
+    data_dir: str, temp_dir: str
+) -> tuple[pl.DataFrame, pl.DataFrame]:
     """
     Loads and processes all JSON slice files in a directory.
 
@@ -39,12 +42,21 @@ def load_spotify_dataset(data_dir: str) -> tuple[pl.DataFrame, pl.DataFrame]:
     """
     json_files = find_json_files(data_dir)
     print(f"Found {len(json_files)} JSON file(s) to process.")
+    p.Path(temp_dir).mkdir(parents=True, exist_ok=True)
 
-    playlists_dfs = [load_slice(file_path) for file_path in json_files]
+    playlists_dfs = []
+    for i, file_path in enumerate(json_files):
+        df_slice = load_slice(file_path)
+
+        extract_tracks_flat(df_slice).write_parquet(
+            f"{temp_dir}/part_{i:05d}.parquet", compression="zstd"
+        )
+
+        playlists_dfs.append(df_slice.drop("tracks"))
+        del df_slice
+
     df_all_playlists = pl.concat(playlists_dfs)
-
-    df_all_tracks = extract_tracks_flat(df_all_playlists)
-    df_all_playlists = df_all_playlists.drop("tracks")
+    df_all_tracks = pl.scan_parquet(f"{temp_dir}/*.parquet")
 
     return df_all_playlists, df_all_tracks
 
