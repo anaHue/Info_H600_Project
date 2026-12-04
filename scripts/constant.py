@@ -10,6 +10,10 @@ PARSED_DATA_DIR = p.Path("../../data/parsed")
 PREPROCESSED_DATA_DIR = p.Path("../../data/preprocessed")
 ENRICHED_DATA_DIR = p.Path("../../data/enriched")
 FINAL_DATA_DIR = p.Path("../../data/final")
+MUSICBRAINZ_DATA_DIR = p.Path("../../data/musicbrainz")
+
+# REGEX
+SPOTIFY_REGEX = r"open\.spotify\.com/(?:intl-[a-z]+/)?artist/([A-Za-z0-9]{22})"
 
 # JSON SCHEMA
 TR_SCHEMA = {
@@ -35,4 +39,33 @@ PL_SCHEMA = {
     "duration_ms": pl.Int64,
     "description": pl.String,
     "tracks": pl.List(pl.Struct(TR_SCHEMA)),
+}
+
+AR_SCHEMA = {
+    "id": pl.String,
+    "name": pl.String,
+    "sort-name": pl.String,
+    "type": pl.String,
+    "gender": pl.String,
+    "country": pl.String,
+    "disambiguation": pl.String,
+    "area": pl.Struct({"name": pl.String}),
+    "life-span": pl.Struct(
+        {
+            "begin": pl.String,
+            "end": pl.String,
+            "ended": pl.Boolean,
+        }
+    ),
+    "aliases": pl.List(pl.Struct({"name": pl.String})),
+    "tags": pl.List(pl.Struct({"name": pl.String, "count": pl.Int64})),
+    "genres": pl.List(pl.Struct({"name": pl.String, "count": pl.Int64})),
+    "isnis": pl.List(pl.String),
+    "relations": pl.List(
+        pl.Struct(
+            {
+                "url": pl.Struct({"resource": pl.String}),
+            }
+        )
+    ),
 }
