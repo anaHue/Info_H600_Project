@@ -4,6 +4,7 @@ data/preprocessed
 data/enriched
 data/musicbrainz
 data/processed/spotify_tracks.parquet
+data/final/tracks_all.parquet
 /data/temp
 __pycache__
 *.egg-info
