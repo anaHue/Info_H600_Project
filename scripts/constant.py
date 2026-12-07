@@ -8,9 +8,11 @@ DATA_DIR = p.Path(
 )
 PARSED_DATA_DIR = p.Path("../../data/parsed")
 PREPROCESSED_DATA_DIR = p.Path("../../data/preprocessed")
+PROCESSED_DATA_DIR = p.Path("../../data/processed")
 ENRICHED_DATA_DIR = p.Path("../../data/enriched")
 FINAL_DATA_DIR = p.Path("../../data/final")
 MUSICBRAINZ_DATA_DIR = p.Path("../../data/musicbrainz")
+TEMP_DIR = p.Path("../../data/temp/combined")
 
 # REGEX
 SPOTIFY_REGEX = r"open\.spotify\.com/(?:intl-[a-z]+/)?artist/([A-Za-z0-9]{22})"
