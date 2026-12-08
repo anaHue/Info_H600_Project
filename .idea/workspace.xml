@@ -1,25 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="50cc4d31-14f7-4a7b-b8d2-656d2e1f0b02" name="Changes" comment="" />
+    <list default="true" id="50cc4d31-14f7-4a7b-b8d2-656d2e1f0b02" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/data/final/tracks_unique.parquet" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/exploration/mika.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/exploration/salome.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/exploration/salomfinal.ipynb" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/notebooks/exploration/stat_todo.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/.gitattributes" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Info_H600_P report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Info_H600_P report.pdf" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/customtemplate.tex.j2" beforeDir="false" afterPath="$PROJECT_DIR$/customtemplate.tex.j2" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/data/final/tracks.parquet" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/annex/annex_dask.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/annex/annex_dask.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/exploration/maxime.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/exploration/maxime.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/report/t0_introduction.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t0_introduction.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/report/t1_processing.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t1_processing.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/report/t2_stats.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t2_stats.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/constant.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/constant.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/json_reader.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/json_reader.py" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
   </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Python Script" />
+      </list>
+    </option>
+  </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="3N98l1vckarbjBOXYuBc7vNG6kU" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
-    "git-widget-placeholder": "main",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "Merging rémy",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)"
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
   }
 }]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-python-sdk-50341a9f1f9c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.26222.68" />
+      </set>
+    </attachedChunks>
+  </component>
   <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="50cc4d31-14f7-4a7b-b8d2-656d2e1f0b02" name="Changes" comment="" />
+      <created>1796648072975</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796648072975</updated>
+    </task>
     <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
   </component>
 </project>
