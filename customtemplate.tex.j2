@@ -7,3 +7,15 @@
 \usepackage{fvextra}
 \fvset{fontsize=\small}
 ((* endblock definitions *))
+
+((* block predoc *))
+    ((* block maketitle *))((* endblock maketitle *))
+    ((* block tableofcontents *))\tableofcontents \clearpage((* endblock tableofcontents *))
+((* endblock predoc *))
+
+((* block execute_result scoped *))
+\begin{quote}
+\small
+((( output.data['text/plain'] | escape_latex )))
+\end{quote}
+((* endblock execute_result *))

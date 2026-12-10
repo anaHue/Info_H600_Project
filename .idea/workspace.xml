@@ -5,25 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="50cc4d31-14f7-4a7b-b8d2-656d2e1f0b02" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/data/final/tracks_unique.parquet" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notebooks/exploration/mika.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notebooks/exploration/salome.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notebooks/exploration/salomfinal.ipynb" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/notebooks/exploration/stat_todo.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" afterPath="$PROJECT_DIR$/.gitattributes" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" afterPath="$PROJECT_DIR$/.gitignore" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/Info_H600_Project.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Info_H600_P report.pdf" beforeDir="false" afterPath="$PROJECT_DIR$/Info_H600_P report.pdf" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/README.md" beforeDir="false" afterPath="$PROJECT_DIR$/README.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/customtemplate.tex.j2" beforeDir="false" afterPath="$PROJECT_DIR$/customtemplate.tex.j2" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/data/final/tracks.parquet" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/annex/annex_dask.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/annex/annex_dask.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/exploration/maxime.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/exploration/maxime.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/report/t0_introduction.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t0_introduction.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/report/t1_processing.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t1_processing.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/report/t2_stats.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t2_stats.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/constant.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/constant.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/json_reader.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/json_reader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/report/t3_tracks_sim.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t3_tracks_sim.ipynb" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/notebooks/report/t4_playlist_sim.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t4_playlist_sim.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -49,25 +34,54 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "Merging rémy",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.make_report.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
-}]]></component>
+}</component>
+  <component name="RunManager">
+    <configuration name="make_report" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
+      <module name="Info_H600_P" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13 (PyCharmMiscProject)" />
+      <option name="WORKING_DIRECTORY" value="" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="DEBUG_JUST_MY_CODE" value="false" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/make_report.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+  </component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-python-sdk-50341a9f1f9c-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.26222.68" />
+        <option value="bundled-python-sdk-24ff51abedf6-c2ffad84badb-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-261.27258.171" />
       </set>
     </attachedChunks>
   </component>
