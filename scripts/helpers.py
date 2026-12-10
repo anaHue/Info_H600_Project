@@ -13,7 +13,7 @@ def get_img(summary, legend: str = None):
         cellText=pdf.values, colLabels=pdf.columns, loc="center", cellLoc="left"
     )
     tbl.auto_set_font_size(False)
-    tbl.set_fontsize(10)
+    tbl.set_fontsize(15)
     tbl.auto_set_column_width(range(len(pdf.columns)))
     if has_legend:
         fig.text(
