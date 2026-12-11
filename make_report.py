@@ -39,6 +39,8 @@ subprocess.run(
         "{'remove_input'}",
         "--TagRemovePreprocessor.remove_all_outputs_tags",
         "{'remove_output'}",
+        "--TemplateExporter.exclude_input_prompt=True",  # no [ ]: numbers in the margin
+        "--TemplateExporter.exclude_output_prompt=True",
         "--template",
         "latex",
         "--template-file",
