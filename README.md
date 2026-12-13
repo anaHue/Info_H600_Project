@@ -54,7 +54,7 @@ In the notebooks, three cell tags may be useful (the "⋯" menu on the right of 
 ## 👥 Members
 
 - **Maxime Vanden Haezevelde**
-- **Anatole Huet)**
+- **Anatole Huet**
 - **Salomé Buchin**
 - **Rémy Schiefer**
 - **Mika Adourian**
