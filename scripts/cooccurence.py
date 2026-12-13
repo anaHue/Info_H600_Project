@@ -32,10 +32,50 @@ def compute_cooccurence(
     meta: list[str] | None = None,
     min_count: int = 2,
 ) -> pl.DataFrame:
-    """Compute the co-occurrence of items in two dataframes."""
+    """Finds the pairs of targets that appear in the most similar sets of levels.
+
+    Each target (e.g. a track) is described by the levels (e.g. playlists) that contain it.
+    Two targets are compared with the cosine of these sets, and the ``top_k`` pairs with
+    the highest cosine are returned.
+
+    Args:
+        dataframes: Two tables ``(level_df, occurrence_df)``.
+            ``level_df`` has a ``level_key`` column and only selects which levels are used
+            (for example a sample of the playlists).
+            ``occurrence_df`` has one row per appearance of a target in a level, with the
+            ``level_key``, ``target_key`` and ``meta`` columns.
+        target_key: Column identifying the targets being compared, e.g. ``"track_uri"``.
+        level_key: Column identifying the levels that contain them, e.g. ``"playlist_id"``.
+        top_k: Number of pairs returned.
+        meta: Optional columns of ``occurrence_df`` to attach to each pair (track name,
+            audio features...). They do not take part in the similarity.
+        min_count: Targets found in fewer levels than this are ignored.
+
+    Returns:
+        A table sorted by decreasing cosine, with the columns ``track_a`` and ``track_b``
+        (the ids of the two targets, whatever the targets are), ``cosine``, and for each
+        ``meta`` column ``c`` the columns ``c_a`` and ``c_b``.
+
+    Raises:
+        ValueError: If no target is left after the filtering, or if fewer than ``top_k``
+            pairs have a cosine of at least 0.2 (see ``_get_top_pairs``).
+
+    Note:
+        Pairs with a cosine below 0.2 are never returned. Pairs tied at the same cosine,
+        for example at 1.0, are not ranked: which of them make the top ``top_k`` is arbitrary.
+
+    Example:
+        top_pairs = compute_cooccurence(
+            dataframes=(playlists, tracks),
+            target_key="track_uri",
+            level_key="playlist_id",
+            top_k=20,
+            meta=["track_name", "artist_name"],
+            min_count=10,
+        )
+    """
     level_df, occurrence_df = dataframes
 
-    # Step 1: list each (level, target) membership once, then number levels and targets
     memberships = (
         occurrence_df.join(level_df.select(level_key).unique(), on=level_key, how="semi")
         .select([level_key, target_key])
@@ -48,19 +88,16 @@ def compute_cooccurence(
         )
     )
 
-    # Step 2: size of the matrix (indices start at 0, so the count is the max + 1)
     level_indices = memberships["level_idx"].to_numpy()
     target_indices = memberships["target_idx"].to_numpy()
     n_levels = int(level_indices.max() + 1)
     n_targets = int(target_indices.max() + 1)
 
-    # Step 3: membership matrix, one row per level and one column per target.
     membership_matrix = sp.sparse.csr_matrix(
         (np.ones(len(memberships), dtype=np.float32), (level_indices, target_indices)),
         shape=(n_levels, n_targets),
     )
 
-    # Step 4: original id of the target in each column (to translate the results back)
     target_ids = (
         memberships.select("target_idx", target_key)
         .unique()
@@ -68,7 +105,6 @@ def compute_cooccurence(
         .to_numpy()
     )
 
-    # Step 5: strongest pairs of targets, then their metadata if requested
     top_pairs = _get_top_pairs(membership_matrix, target_ids, top_k)
     if meta is not None:
         top_pairs = _retrieve_metadata(top_pairs, dataframes, target_key, meta)
@@ -81,7 +117,24 @@ def _retrieve_metadata(
     target_key: str,
     meta: list[str],
 ) -> pl.DataFrame:
-    """Retrieve metadata for the top pairs."""
+    """Adds the metadata of both targets of each pair.
+
+    Args:
+        top_pairs: Table with the columns ``track_a``, ``track_b`` and ``cosine``.
+        dataframes: The same two tables as in ``compute_cooccurence``; only the second one
+            (``occurrence_df``) is used, to read the metadata.
+        target_key: Column of ``occurrence_df`` identifying the targets.
+        meta: Columns of ``occurrence_df`` to attach.
+
+    Returns:
+        ``top_pairs`` with, for each column ``c`` in ``meta``, the columns ``c_a`` (first
+        target of the pair) and ``c_b`` (second target), sorted by decreasing cosine.
+
+    Note:
+        Each target takes the values of its first row in ``occurrence_df``, so the metadata
+        is expected to be the same on every row of a target. The join is a left join: a
+        pair is kept even if a target has no metadata.
+    """
     _, occurrence_df = dataframes
     target_meta_df = occurrence_df.select([target_key] + meta).unique(
         subset=target_key, keep="first"
@@ -104,9 +157,30 @@ def _get_top_pairs(
     n_jobs: int = 4,
     lower_bound: float = 0.2,
 ) -> pl.DataFrame:
-    """Compute the top pairs of items based on co-occurrence."""
+    """Finds the ``top_k`` pairs of targets with the highest cosine similarity.
 
-    # Step 1: normalize the columns.
+    The columns of the matrix are scaled to length 1, so that the dot product of two
+    columns is their cosine. ``awesome_cossim_topn`` then computes the targets x targets
+    cosines and keeps, for each target, only its ``top_k + 1`` best neighbours (the target
+    itself is always one of them). Finally each pair is kept once and the ``top_k``
+    highest cosines overall are selected.
+
+    Args:
+        membership_matrix: Sparse matrix of shape (n_levels, n_targets) with a 1 where the
+            target appears in the level and 0 elsewhere.
+        target_ids: Original id of the target in each column of the matrix.
+        top_k: Number of pairs returned.
+        n_jobs: Number of threads used by ``awesome_cossim_topn``.
+        lower_bound: Pairs with a cosine below this value are ignored.
+
+    Returns:
+        A table sorted by decreasing cosine, with the columns ``track_a``, ``track_b``
+        (ids of the two targets) and ``cosine``.
+
+    Raises:
+        ValueError: If fewer than ``top_k`` pairs have a cosine of at least ``lower_bound``.
+    """
+
     levels_per_target = np.array(membership_matrix.sum(axis=0)).ravel()
     normalized_matrix = (
         (membership_matrix @ sp.sparse.diags(1 / np.sqrt(levels_per_target)))
@@ -115,7 +189,6 @@ def _get_top_pairs(
     )
     transposed_matrix = normalized_matrix.T.tocsr()
 
-    # Step 2: cosine between targets.
     similarities = awesome_cossim_topn(
         transposed_matrix,
         normalized_matrix,
@@ -125,14 +198,11 @@ def _get_top_pairs(
         n_jobs=n_jobs,
     )
 
-    # Step 3: keep each pair once.
     upper_triangle = sp.sparse.triu(similarities, k=1).tocoo()
 
-    # Step 4: keep the top_k highest cosines overall.
     top_indices = np.argpartition(upper_triangle.data, -top_k)[-top_k:]
     top_indices = top_indices[np.argsort(upper_triangle.data[top_indices])[::-1]]
 
-    # Step 5: translate the matrix indices back to the original target ids
     top_pairs = pl.DataFrame(
         {
             "track_a": target_ids[upper_triangle.row[top_indices]],

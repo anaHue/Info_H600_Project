@@ -1,7 +1,6 @@
 import glob
 import polars as pl
 import os
-from scripts.constant import SPOTIFY_REGEX
 import pathlib as p
 
 

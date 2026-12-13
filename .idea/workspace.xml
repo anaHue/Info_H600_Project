@@ -5,10 +5,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="50cc4d31-14f7-4a7b-b8d2-656d2e1f0b02" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/Info_H600_Project.iml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/report/t3_tracks_sim.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t3_tracks_sim.ipynb" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/notebooks/report/t4_playlist_sim.ipynb" beforeDir="false" afterPath="$PROJECT_DIR$/notebooks/report/t4_playlist_sim.ipynb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

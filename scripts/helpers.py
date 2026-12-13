@@ -9,7 +9,6 @@ import polars as pl
 # Drawing every figure and table at this width means they are never rescaled, so all fonts keep the same size.
 REPORT_WIDTH = 5.6
 
-
 def set_report_style():
     """One theme, size and font for every figure of the report. Returns the theme colours."""
     plt.style.use("seaborn-v0_8")
@@ -95,28 +94,6 @@ def get_img(summary, legend: str = None):
         fig.text(0.5, (legend_h * 0.45) / height, legend, ha="center", va="center", fontsize=7.5,
                  color="#64748B", style="italic", fontfamily="DejaVu Sans")
     plt.show()
-
-
-# def get_img(summary, legend: str = None):
-#     has_legend = legend is not None
-#     pdf = summary.to_pandas()
-#     fig, ax = plt.subplots(figsize=(8, 0.5 + 0.2 * len(pdf)))
-#     ax.axis("off")
-#     if has_legend:
-#         ax.legend(legend)
-#     tbl = ax.table(
-#         cellText=pdf.values, colLabels=pdf.columns, loc="center", cellLoc="left"
-#     )
-#     tbl.auto_set_font_size(False)
-#     tbl.set_fontsize(15)
-#     tbl.auto_set_column_width(range(len(pdf.columns)))
-#     if has_legend:
-#         fig.text(
-#             0.5, 0.02, legend, ha="center", va="bottom", fontsize=10, style="italic"
-#         )
-
-#     plt.show()
-
 
 def count_names(df, patterns):
     return df.select(
