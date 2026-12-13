@@ -2,14 +2,22 @@
 
 ## 🚀 Setup
 
-In your IDE's terminal, run the following commands to install all the libraries used in the notebooks:
+From the root of a Git clone, run these commands with Git LFS and uv installed.
 
 ```bash
-uv venv
+git lfs install
+git lfs pull --include="data/final/*.parquet,data/processed/spotify_playlists.parquet" --exclude=""
+uv venv --python 3.13
 uv pip install -r requirements.txt
 ```
 
-The final data to use for answering the various questions is located in `data/final`. It consists of two pre-cleaned Parquet files (**tracks** and **playlists**), designed to make exploration easier and linked by the unique key `playlist_id`.
+Select the new `.venv` as the Jupyter kernel and run the notebooks in `notebooks/report` in order, from `t0_introduction` to `t6_conclusion`. Each notebook can run in its own kernel. For example, to run just T2 from a terminal:
+
+```bash
+uv run --no-project python -m nbconvert --to notebook --execute --ExecutePreprocessor.timeout=600 --output-dir=.venv/checks notebooks/report/t2_stats.ipynb
+```
+
+The report uses `data/final/playlists.parquet`, `data/final/tracks_unique.parquet`, and the edit counts from `data/processed/spotify_playlists.parquet`. These three files total about 527 MB. The default T1 run verifies the submitted data and audio coverage. Set `full_rerun = True` only to repeat the original external download and enrichment, which requires Kaggle access, the ReccoBeats API, and the enriched playlist intermediate from the Dask annex.
 
 ## 📓 Notebooks
 

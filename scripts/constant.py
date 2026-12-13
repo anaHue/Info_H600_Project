@@ -1,18 +1,30 @@
 import pathlib as p
 import polars as pl
 
+PROJECT_ROOT = p.Path(__file__).resolve().parents[1]
+
 # PATH
 DATA_DIR = p.Path(
     p.Path.home()
     / ".cache/kagglehub/datasets/himanshuwagh/spotify-million/versions/1/data"
 )
-PARSED_DATA_DIR = p.Path("../../data/parsed")
-PREPROCESSED_DATA_DIR = p.Path("../../data/preprocessed")
-PROCESSED_DATA_DIR = p.Path("../../data/processed")
-ENRICHED_DATA_DIR = p.Path("../../data/enriched")
-FINAL_DATA_DIR = p.Path("../../data/final")
-MUSICBRAINZ_DATA_DIR = p.Path("../../data/musicbrainz")
-TEMP_DIR = p.Path("../../data/temp/combined")
+PARSED_DATA_DIR = PROJECT_ROOT / "data/parsed"
+PREPROCESSED_DATA_DIR = PROJECT_ROOT / "data/preprocessed"
+PROCESSED_DATA_DIR = PROJECT_ROOT / "data/processed"
+ENRICHED_DATA_DIR = PROJECT_ROOT / "data/enriched"
+FINAL_DATA_DIR = PROJECT_ROOT / "data/final"
+MUSICBRAINZ_DATA_DIR = PROJECT_ROOT / "data/musicbrainz"
+TEMP_DIR = PROJECT_ROOT / "data/temp/combined"
+
+
+def parquet_path(path: p.Path) -> p.Path:
+    """Check that the repository's data file was downloaded from Git LFS."""
+    if path.is_file():
+        with path.open("rb") as file:
+            if file.read(4) == b"PAR1":
+                return path
+    name = path.relative_to(PROJECT_ROOT).as_posix()
+    raise FileNotFoundError(f"Missing Parquet file {name}. Run 'git lfs pull --include={name}' from the repository root.")
 
 # REGEX
 SPOTIFY_REGEX = r"open\.spotify\.com/(?:intl-[a-z]+/)?artist/([A-Za-z0-9]{22})"

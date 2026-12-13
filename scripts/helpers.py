@@ -1,7 +1,6 @@
 import re
 
 import matplotlib.pyplot as plt
-import pandas as pd
 import polars as pl
 
 
@@ -48,9 +47,9 @@ def _cell_text(value):
 
 def get_img(summary, legend: str = None):
     """Render a polars/pandas table as an image with the report's table style (fixed width and font)."""
-    pdf = summary.to_pandas() if hasattr(summary, "to_pandas") else summary
-    headers = [str(c) for c in pdf.columns]
-    cells = [[_cell_text(v) for v in row] for row in pdf.itertuples(index=False)]
+    headers = [str(c) for c in summary.columns]
+    rows = summary.iter_rows() if isinstance(summary, pl.DataFrame) else summary.itertuples(index=False)
+    cells = [[_cell_text(v) for v in row] for row in rows]
     n_rows, n_cols = len(cells), len(headers)
 
     # Numbers (or numbers stored as text, e.g. "1.22e+10") are right-aligned
